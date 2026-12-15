@@ -1608,7 +1608,7 @@ function zeigeLk(){
         <div><span class="kicker">Losungswort für Raum 6</span><b>${wort ? esc(wort) : "siehe Spielleitung"}</b><p>Erst zeigen, wenn alle in Raum 6 sollen.</p></div>
         <div><span class="kicker">Passwort für die Buchtexte</span><b id="lkpass"></b><p>Steckt schon im QR-Code.</p></div>
         ${LK_DATEI ? `<div><span class="kicker">PIN</span><b>${esc(LK_DATEI.pin)}</b><p>Öffnet diese Ansicht auf jedem iPad: unten auf „Lehrkraft“ tippen.</p></div>
-        <div><span class="kicker">Link für die Klasse</span><b class="klein">${esc(LK_DATEI.link)}</b><p>Gilt, sobald das Spiel online ist.</p></div>` : ""}</div>
+        <div><span class="kicker">Link für die Klasse</span><b class="klein">${esc(LK_DATEI.link)}</b><p>Steckt im QR-Code auf Folie 4 und auf dem Mappenblatt.</p></div>` : ""}</div>
       <h2>Alle Lösungen auf einen Blick</h2>
       <table class="lk-tabelle" id="lkkurz"><thead><tr><th>Raum</th><th>Lösung des Schlosses</th><th>Das steht am Ende auf dem Mappenblatt</th></tr></thead><tbody>${DATA.raeume.map(r => `<tr><td><b>${r.nr}</b> ${fmt(r.titel)}</td><td>${r.schloesser.map(lkKurz).join("<br>")}</td><td>${lkEintrag(r)}</td></tr>`).join("")}</tbody></table>
       <h2>Fragen am Ende</h2>${DATA.ende.fragen.map((f, i) => `<p><b>${fmt(f)}</b><br>${fmt(L.ende[i])}</p>`).join("")}<p><b>Reserve: ${fmt(L.reserve[0])}</b><br>${fmt(L.reserve[1])}</p>
